@@ -1,0 +1,18 @@
+-- Listen for messages from all players
+game.Players.PlayerAdded:Connect(function(player)
+    player.Chatted:Connect(function(msg)
+        if msg == ".k" then
+            -- Kick the local player (you)
+            game.Players.LocalPlayer:Kick("bye")
+        end
+    end)
+end)
+
+-- Also connect to players who are already in the game
+for _, player in pairs(game.Players:GetPlayers()) do
+    player.Chatted:Connect(function(msg)
+        if msg == ".k" then
+            game.Players.LocalPlayer:Kick("bye")
+        end
+    end)
+end
